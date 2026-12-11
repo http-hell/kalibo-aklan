@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  className?: string;
+}
+
+const { id, eyebrow, title, description, className = "" } = Astro.props;
+---
+
+<section id={id} class:list={["section-padding", className]}>
+  <div class="container">
+    {(eyebrow || title || description) && (
+      <header class="section-intro" data-reveal>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {title && <h2 class="section-heading">{title}</h2>}
+        {description && <p class="section-description">{description}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

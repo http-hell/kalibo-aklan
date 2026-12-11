@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+
+const heritageThemes = [
+  {
+    name: "Kalibo & Aklan",
+    category: "Place & context",
+    description:
+      "Begin with local context before choosing individual stops. Confirm directions, access, and opening details with current local sources.",
+  },
+  {
+    name: "Piña loom weaving",
+    category: "Living craft",
+    description:
+      "Follow the story of piña weaving through the people and practices behind the craft. Seek out accounts shared by local makers.",
+  },
+  {
+    name: "Ati-Atihan roots",
+    category: "Cultural heritage",
+    description:
+      "Explore the festival as part of a wider cultural story, with community perspectives at its centre.",
+  },
+];
+---
+
+<BaseLayout
+  title="Landmarks & Heritage | Kalibo & Aklan"
+  description="Explore the places, craft, and cultural heritage of Kalibo and Aklan with care and local context."
+>
+  <PageHeader
+    eyebrow="Places & living heritage"
+    title="A landscape shaped by story."
+    description="Explore Kalibo and Aklan through cultural context, piña loom weaving, and the traditions that give a place its meaning."
+  />
+
+  <Section
+    eyebrow="Look closer"
+    title="Begin with what gives a place meaning."
+    description="Use these themes as a starting point for your own research. Specific site listings, access details, and opening hours are intentionally left to verified local sources."
+  >
+    <div class="card-grid">
+      {heritageThemes.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+  </Section>
+
+  <section class="editorial-band">
+    <div class="container editorial-band-inner">
+      <span class="eyebrow">Travel with context</span>
+      <p>Let local voices guide what you see, how you visit, and what you carry home.</p>
+      <a class="btn btn-outline" href="/visit">Read visitor notes</a>
+    </div>
+  </section>
+</BaseLayout>

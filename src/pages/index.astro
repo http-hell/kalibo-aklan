@@ -1,16 +1,84 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Kalibo & Aklan — Ati-Atihan Roots & Piña Loom Weaving Guide"
+  description="Explore the cultural roots of Kalibo and Aklan through Ati-Atihan heritage and piña loom weaving."
+>
+  <section class="home-hero">
+    <div class="container hero-layout">
+      <div class="hero-copy" data-reveal>
+        <span class="eyebrow">An Aklanon cultural guide</span>
+        <h1 class="display-heading">
+          Rhythm, ritual <em>&amp;</em><br />the piña thread.
+        </h1>
+        <p>
+          Discover the cultural roots of Kalibo and Aklan through Ati-Atihan
+          heritage, piña loom weaving, and the stories that connect them.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/landmarks">Explore the guide</a>
+          <a class="text-link" href="/festivals">Meet Ati-Atihan <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="hero-caption">KALIBO · AKLAN · PHILIPPINES</span>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="loom-panel">
+          <span class="loom-caption">A living heritage</span>
+          <div class="loom-weave">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="loom-seal">KA</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-rule" aria-hidden="true"><span></span></div>
+  </section>
+
+  <Section
+    eyebrow="A place, a practice, a people"
+    title="Culture is woven from many stories."
+    description="Begin with the traditions and craft at the heart of this guide, then explore with curiosity and care."
+  >
+    <div class="story-grid">
+      <a class="story-card story-card--red" href="/festivals">
+        <span class="story-index">01 / FESTIVAL</span>
+        <span class="story-symbol" aria-hidden="true">✳</span>
+        <h3>Ati-Atihan roots</h3>
+        <p>Explore a cultural tradition through context, not just a calendar.</p>
+        <span class="story-link">Discover the festival <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="story-card story-card--gold" href="/landmarks">
+        <span class="story-index">02 / CRAFT</span>
+        <span class="story-symbol story-symbol--thread" aria-hidden="true">⌁</span>
+        <h3>Piña loom weaving</h3>
+        <p>Follow the threads of a craft that gives this guide its texture.</p>
+        <span class="story-link">Explore the heritage <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="story-card story-card--ink" href="/visit">
+        <span class="story-index">03 / TRAVEL</span>
+        <span class="story-symbol" aria-hidden="true">↗</span>
+        <h3>Visit thoughtfully</h3>
+        <p>Use local and official sources to make a plan that respects the place.</p>
+        <span class="story-link">Plan with care <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </Section>
+
+  <section class="closing-note">
+    <div class="container closing-note-inner">
+      <span class="eyebrow">A note on this guide</span>
+      <p>
+        For current schedules, opening details, and travel arrangements, check
+        directly with local and official sources before your visit.
+      </p>
+      <a class="text-link" href="/visit">Read our visitor notes <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

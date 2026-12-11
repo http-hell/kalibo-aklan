@@ -1,0 +1,41 @@
+---
+interface Festival {
+  name: string;
+  date?: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  category?: string;
+}
+
+interface Props {
+  festival: Festival;
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="content-card festival-card" data-reveal>
+  <div class="card-media">
+    {festival.image ? (
+      <img
+        src={festival.image}
+        alt={festival.imageAlt ?? festival.name}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="card-art card-art--festival" aria-hidden="true">
+        <span class="card-art-label">Aklanon tradition</span>
+        <span class="card-art-mark">A</span>
+      </div>
+    )}
+    {festival.category && <span class="card-category">{festival.category}</span>}
+  </div>
+
+  <div class="card-content">
+    {festival.date && <span class="card-date">{festival.date}</span>}
+    <h3>{festival.name}</h3>
+    <p>{festival.description}</p>
+  </div>
+</article>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const visitorChecks = [
+  {
+    number: "01",
+    title: "Verify current details",
+    copy: "Check official and local sources for event information, opening hours, access, and travel arrangements.",
+  },
+  {
+    number: "02",
+    title: "Make room for local voices",
+    copy: "Seek perspectives from people and communities connected to the traditions you hope to learn about.",
+  },
+  {
+    number: "03",
+    title: "Visit with consideration",
+    copy: "Ask before photographing people or cultural activities, and follow guidance shared at each place.",
+  },
+];
+---
+
+<BaseLayout
+  title="Plan Your Visit | Kalibo & Aklan"
+  description="Practical, considered visitor notes for exploring the cultural heritage of Kalibo and Aklan."
+>
+  <PageHeader
+    eyebrow="A considered visit"
+    title="Plan with care. Stay curious."
+    description="Use this guide as a starting point, then confirm the details that matter with current local and official sources."
+  />
+
+  <Section
+    eyebrow="Before you go"
+    title="A few thoughtful checks."
+    description="We don't publish unverified schedules, directions, or opening information. Start with these questions and confirm the answers locally."
+  >
+    <ol class="visitor-checks">
+      {visitorChecks.map((item) => (
+        <li class="visitor-check" data-reveal>
+          <span class="visitor-number">{item.number}</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <section class="contact-section">
+    <div class="container contact-layout">
+      <div>
+        <span class="eyebrow">Questions &amp; updates</span>
+        <h2 class="section-heading">Help us keep this guide thoughtful.</h2>
+        <p class="section-description">
+          This project does not have a public contact address or message
+          service connected yet.
+        </p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

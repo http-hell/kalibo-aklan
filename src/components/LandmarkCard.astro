@@ -1,0 +1,41 @@
+---
+interface Landmark {
+  name: string;
+  category: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  location?: string;
+}
+
+interface Props {
+  landmark: Landmark;
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="content-card landmark-card" data-reveal>
+  <div class="card-media">
+    {landmark.image ? (
+      <img
+        src={landmark.image}
+        alt={landmark.imageAlt ?? landmark.name}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="card-art card-art--landmark" aria-hidden="true">
+        <span class="card-art-label">Kalibo <i>&amp;</i> Aklan</span>
+        <span class="card-art-mark">KA</span>
+      </div>
+    )}
+    <span class="card-category">{landmark.category}</span>
+  </div>
+
+  <div class="card-content">
+    {landmark.location && <span class="card-location">{landmark.location}</span>}
+    <h3>{landmark.name}</h3>
+    <p>{landmark.description}</p>
+  </div>
+</article>

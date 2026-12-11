@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+
+const atiAtihan = {
+  name: "Ati-Atihan",
+  category: "Cultural tradition",
+  description:
+    "This guide approaches Ati-Atihan through heritage and community context rather than a dated event programme. Seek local perspectives and consult official announcements for current details.",
+};
+---
+
+<BaseLayout
+  title="Festivals | Kalibo & Aklan"
+  description="Explore Ati-Atihan roots and cultural context in Kalibo and Aklan."
+>
+  <PageHeader
+    eyebrow="Rhythm, roots &amp; tradition"
+    title="A festival is more than a date."
+    description="Explore Ati-Atihan through its cultural context, with respect for the community and traditions at its heart."
+  />
+
+  <Section
+    eyebrow="The festival story"
+    title="Ati-Atihan, in context."
+    description="A thoughtful starting point for learning about a cultural tradition—without treating a living celebration as a fixed itinerary."
+  >
+    <div class="festival-feature">
+      <FestivalCard festival={atiAtihan} />
+      <aside class="festival-aside">
+        <span class="aside-mark" aria-hidden="true">A</span>
+        <span class="eyebrow">Before you make plans</span>
+        <h3>Check current information close to your visit.</h3>
+        <p>
+          Dates, programmes, and visitor arrangements are not published in
+          this guide. Look for updates from official organizers and local
+          sources.
+        </p>
+        <a class="text-link" href="/visit">Plan thoughtfully <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </Section>
+
+  <section class="closing-note closing-note--dark">
+    <div class="container closing-note-inner">
+      <span class="eyebrow">Listen first</span>
+      <p>
+        Let the people who carry a tradition be the ones to tell its story.
+      </p>
+      <a class="text-link" href="/landmarks">Explore cultural heritage <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
