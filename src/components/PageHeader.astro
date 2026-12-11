@@ -4,6 +4,7 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  className?: string;
 }
 
 const {
@@ -11,16 +12,18 @@ const {
   title,
   description,
   image,
+  className = "",
 } = Astro.props;
 ---
 
 <section
-  class="page-hero"
+  class:list={["page-hero", className]}
+  aria-labelledby="page-hero-title"
   style={image ? `--hero-image: url("${image}")` : undefined}
 >
   <div class="container page-hero-content" data-reveal>
     <span class="eyebrow">{eyebrow}</span>
-    <h1 class="display-heading">{title}</h1>
+    <h1 id="page-hero-title" class="display-heading">{title}</h1>
     <p>{description}</p>
   </div>
 </section>

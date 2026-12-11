@@ -22,6 +22,19 @@ This guide intentionally does not publish unverified schedules, site access
 details, or travel information. The contact panel is informational only;
 no message delivery service or contact address is configured.
 
+## Content data
+
+- `src/data/landmarks.js` holds six landmarks across Kalibo and Aklan.
+- `src/data/festivals.js` holds Ati-Atihan, the Piña & Fiber Festival, Bariw,
+  and Panagat festival entries.
+- `src/data/culture.js` supplies the homepage's editorial story cards.
+- `src/data/travel.js` supplies the visitor checklist.
+
+The landmarks, festivals, homepage stories, and visitor checklist are rendered
+from these arrays. Official provincial tourism links are included where
+available. Festival schedules and site access are intentionally left to current
+local or official announcements.
+
 ## Media
 
 The supplied photographs are stored as optimized WebP files in

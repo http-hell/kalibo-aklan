@@ -8,6 +8,8 @@ interface Festival {
   imageWidth?: number;
   imageHeight?: number;
   category?: string;
+  location?: string;
+  sourceUrl?: string;
 }
 
 interface Props {
@@ -39,7 +41,13 @@ const { festival } = Astro.props;
 
   <div class="card-content">
     {festival.date && <span class="card-date">{festival.date}</span>}
+    {festival.location && <span class="card-location">{festival.location}</span>}
     <h3>{festival.name}</h3>
     <p>{festival.description}</p>
+    {festival.sourceUrl && (
+      <a class="card-source-link" href={festival.sourceUrl} target="_blank" rel="noreferrer">
+        Local tourism information <span aria-hidden="true">↗</span>
+      </a>
+    )}
   </div>
 </article>

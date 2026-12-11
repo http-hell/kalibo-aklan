@@ -1,8 +1,24 @@
-<aside class="contact-note" aria-labelledby="contact-note-title">
-  <span class="eyebrow">Get in touch</span>
-  <h2 id="contact-note-title">Messages are not enabled yet</h2>
-  <p>
-    This guide does not have a contact address or message service configured.
-    No personal information is collected or sent from this page.
-  </p>
+---
+interface Props {
+  headingId?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  className?: string;
+}
+
+const {
+  headingId,
+  eyebrow = "Get in touch",
+  title = "Messages are not enabled yet",
+  description =
+    "This guide does not have a contact address or message service configured. No personal information is collected or sent from this page.",
+  className = "",
+} = Astro.props;
+---
+
+<aside class:list={["contact-note", className]} aria-labelledby={headingId}>
+  <span class="eyebrow">{eyebrow}</span>
+  <h2 id={headingId}>{title}</h2>
+  <p>{description}</p>
 </aside>

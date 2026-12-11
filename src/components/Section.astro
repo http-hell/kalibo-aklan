@@ -8,14 +8,19 @@ interface Props {
 }
 
 const { id, eyebrow, title, description, className = "" } = Astro.props;
+const headingId = id && title ? `${id}-heading` : undefined;
 ---
 
-<section id={id} class:list={["section-padding", className]}>
+<section
+  id={id}
+  class:list={["section-padding", className]}
+  aria-labelledby={headingId}
+>
   <div class="container">
     {(eyebrow || title || description) && (
       <header class="section-intro" data-reveal>
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-        {title && <h2 class="section-heading">{title}</h2>}
+        {title && <h2 id={headingId} class="section-heading">{title}</h2>}
         {description && <p class="section-description">{description}</p>}
       </header>
     )}

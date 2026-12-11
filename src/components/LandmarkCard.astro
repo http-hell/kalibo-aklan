@@ -8,6 +8,7 @@ interface Landmark {
   imageWidth?: number;
   imageHeight?: number;
   location?: string;
+  sourceUrl?: string;
 }
 
 interface Props {
@@ -41,5 +42,10 @@ const { landmark } = Astro.props;
     {landmark.location && <span class="card-location">{landmark.location}</span>}
     <h3>{landmark.name}</h3>
     <p>{landmark.description}</p>
+    {landmark.sourceUrl && (
+      <a class="card-source-link" href={landmark.sourceUrl} target="_blank" rel="noreferrer">
+        Local tourism information <span aria-hidden="true">↗</span>
+      </a>
+    )}
   </div>
 </article>
