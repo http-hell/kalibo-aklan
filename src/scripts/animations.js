@@ -1,4 +1,7 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const queries = {
   desktop: "(min-width: 761px)",
@@ -78,32 +81,24 @@ function initializeMotion() {
       );
     }
 
-    if (!("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          observer.unobserve(entry.target);
-          gsap.to(entry.target, {
-            autoAlpha: 1,
-            y: 0,
-            clearProps: "transform,opacity,visibility",
-            duration: desktop ? 0.68 : 0.5,
-            ease: "power2.out",
-          });
-        });
-      },
-      { threshold: 0.12 },
-    );
-
     revealElements.forEach((element) => {
-      gsap.set(element, { autoAlpha: 0, y: desktop ? 22 : 14 });
-      observer.observe(element);
+      gsap.fromTo(
+        element,
+        { autoAlpha: 0, y: desktop ? 22 : 14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          clearProps: "transform,opacity,visibility",
+          duration: desktop ? 0.68 : 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
     });
-
-    return () => observer.disconnect();
   });
 
   return () => {
