@@ -101,6 +101,7 @@ const { id = "guide-contact", className = "" } = Astro.props;
 
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
+      submitButton.style.minWidth = submitButton.offsetWidth + "px";
       status.dataset.state = "sending";
       status.textContent = "Sending your message...";
 
@@ -140,6 +141,7 @@ const { id = "guide-contact", className = "" } = Astro.props;
       } finally {
         submitButton.disabled = false;
         submitButton.textContent = "Send message";
+        submitButton.style.minWidth = "";
       }
     });
   }

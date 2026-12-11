@@ -65,24 +65,83 @@ function createEmailHtml({ name, email, message, submittedAt }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>New message for Kalibo &amp; Aklan</title>
   </head>
-  <body style="margin:0;padding:32px 12px;background:#F2E8D5;color:#171717;font-family:Arial,sans-serif;line-height:1.6">
-    <main style="max-width:600px;margin:0 auto;border:1px solid #D7C9B2;background:#FBF7EF">
-      <header style="padding:24px 30px;background:#171717;color:#F2E8D5">
-        <p style="margin:0;color:#C69A43;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase">Kalibo &amp; Aklan</p>
-        <h1 style="margin:8px 0 0;font-family:Georgia,serif;font-size:26px;font-weight:normal">A new guide message</h1>
-      </header>
-      <section style="padding:26px 30px">
-        <p style="margin:0 0 4px;color:#655D52;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">From</p>
-        <p style="margin:0 0 18px;font-size:17px;font-weight:bold">${safeName}</p>
-        <p style="margin:0 0 4px;color:#655D52;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Email</p>
-        <p style="margin:0 0 18px"><a href="mailto:${encodeURIComponent(email)}" style="color:#9D2929">${safeEmail}</a></p>
-        <p style="margin:0 0 4px;color:#655D52;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Received</p>
-        <p style="margin:0 0 24px">${submittedAt}</p>
-        <p style="margin:0 0 8px;color:#655D52;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Message</p>
-        <div style="padding:18px;border-left:3px solid #C69A43;background:#F2E8D5;overflow-wrap:anywhere">${safeMessage}</div>
-        <p style="margin:24px 0 0"><a href="${replyUrl}" style="color:#9D2929;font-weight:bold">Reply to ${safeName}</a></p>
-      </section>
-    </main>
+  <body style="margin:0;padding:40px 16px;background:#ffffff;color:#1A1612;font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.6">
+
+    <!-- Wrapper -->
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto">
+      <tr><td>
+
+        <!-- Header -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#1A1612;border-radius:12px 12px 0 0;overflow:hidden">
+          <tr>
+            <td style="padding:36px 36px 28px">
+              <!-- Eyebrow -->
+              <p style="margin:0 0 10px;color:#C69A43;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-family:'Helvetica Neue',Arial,sans-serif">Kalibo &amp; Aklan · Cultural Guide</p>
+              <!-- Title -->
+              <h1 style="margin:0;color:#F5EDD8;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.3">New message from your guide</h1>
+              <!-- Gold rule -->
+              <div style="margin-top:20px;height:2px;width:48px;background:#C69A43;border-radius:1px"></div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Body card -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#FAF6EE;border-left:1px solid #DDD0B8;border-right:1px solid #DDD0B8">
+          <tr>
+            <td style="padding:32px 36px 0">
+
+              <!-- Sender info row -->
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px">
+                <tr>
+                  <!-- Avatar initials -->
+                  <td width="52" valign="top" style="padding-right:14px">
+                    <div style="width:48px;height:48px;border-radius:50%;background:#C69A43;text-align:center;line-height:48px;color:#1A1612;font-size:18px;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif">${safeName.charAt(0).toUpperCase()}</div>
+                  </td>
+                  <td valign="top">
+                    <p style="margin:0;font-size:17px;font-weight:700;color:#1A1612">${safeName}</p>
+                    <p style="margin:2px 0 0"><a href="mailto:${encodeURIComponent(email)}" style="color:#8B2020;font-size:14px;text-decoration:none">${safeEmail}</a></p>
+                  </td>
+                  <td valign="top" align="right">
+                    <p style="margin:0;color:#8A7F72;font-size:12px;white-space:nowrap">${submittedAt}</p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Divider -->
+              <div style="height:1px;background:#E5D9C5;margin-bottom:24px"></div>
+
+              <!-- Message label -->
+              <p style="margin:0 0 10px;color:#8A7F72;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase">Message</p>
+
+              <!-- Message block -->
+              <div style="padding:20px 22px;border-left:3px solid #C69A43;background:#F2EAD8;border-radius:0 6px 6px 0;font-size:15px;line-height:1.75;color:#2A2318;overflow-wrap:anywhere">${safeMessage}</div>
+
+            </td>
+          </tr>
+
+          <!-- Reply CTA -->
+          <tr>
+            <td style="padding:28px 36px 36px">
+              <a href="${replyUrl}"
+                 style="display:inline-block;padding:12px 28px;background:#8B2020;color:#FAF6EE;font-size:14px;font-weight:700;text-decoration:none;border-radius:6px;letter-spacing:0.5px;font-family:'Helvetica Neue',Arial,sans-serif">
+                Reply to ${safeName} →
+              </a>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Footer -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#1A1612;border-radius:0 0 12px 12px">
+          <tr>
+            <td style="padding:20px 36px;text-align:center">
+              <p style="margin:0;color:#6B6055;font-size:11px">This notification was sent from the contact form at <span style="color:#8A7F72">kaliboaklan.com</span></p>
+            </td>
+          </tr>
+        </table>
+
+      </td></tr>
+    </table>
+
   </body>
 </html>`;
 }

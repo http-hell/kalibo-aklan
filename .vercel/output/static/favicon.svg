@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Kalibo &amp; Aklan</title>
+  <rect width="64" height="64" rx="8" fill="#171717" />
+  <rect x="5" y="5" width="54" height="54" rx="4" fill="none" stroke="#C69A43" />
+  <path d="M12 14h40M12 22h40M12 30h40M12 38h40M12 46h40M18 10v44M28 10v44M38 10v44M48 10v44" fill="none" stroke="#C69A43" stroke-opacity=".38" />
+  <text x="32" y="39" fill="#F2E8D5" font-family="Georgia,serif" font-size="21" font-weight="700" letter-spacing="-2" text-anchor="middle">KA</text>
+  <circle cx="51" cy="50" r="4" fill="#9D2929" />
+</svg>
