@@ -5,10 +5,21 @@ import Section from "../components/Section.astro";
 import FestivalCard from "../components/FestivalCard.astro";
 
 const atiAtihan = {
-  name: "Ati-Atihan",
+  name: "Ati-Atihan Festival",
   category: "Cultural tradition",
   description:
     "This guide approaches Ati-Atihan through heritage and community context rather than a dated event programme. Seek local perspectives and consult official announcements for current details.",
+  image: "/images/ati-atihan-procession-1.webp",
+  imageAlt: "Ati-Atihan performers in ornate pink and blue costumes during a street procession.",
+  imageWidth: 1290,
+  imageHeight: 860,
+};
+
+const pinaFestival = {
+  name: "Piña & Fiber Festival",
+  category: "Textile heritage",
+  description:
+    "Explore the place of piña and fiber traditions in Aklan's cultural story. This guide does not publish event dates or programme details; check official local sources.",
 };
 ---
 
@@ -27,20 +38,33 @@ const atiAtihan = {
     title="Ati-Atihan, in context."
     description="A thoughtful starting point for learning about a cultural tradition—without treating a living celebration as a fixed itinerary."
   >
-    <div class="festival-feature">
+    <div class="festival-grid">
       <FestivalCard festival={atiAtihan} />
-      <aside class="festival-aside">
-        <span class="aside-mark" aria-hidden="true">A</span>
-        <span class="eyebrow">Before you make plans</span>
-        <h3>Check current information close to your visit.</h3>
-        <p>
-          Dates, programmes, and visitor arrangements are not published in
-          this guide. Look for updates from official organizers and local
-          sources.
-        </p>
-        <a class="text-link" href="/visit">Plan thoughtfully <span aria-hidden="true">↗</span></a>
-      </aside>
+      <FestivalCard festival={pinaFestival} />
     </div>
+  </Section>
+
+  <Section
+    eyebrow="A glimpse of Ati-Atihan"
+    title="Colour, carried through the streets."
+    description="A moment from the festival, shared as a visual introduction—not a substitute for the voices and context of the community."
+    className="festival-gallery-section"
+  >
+    <figure class="festival-photo">
+      <img
+        src="/images/ati-atihan-procession-2.webp"
+        alt="Ati-Atihan performers in elaborate costumes during a Kalibo street procession."
+        width="1146"
+        height="860"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Ati-Atihan Festival · Kalibo</figcaption>
+    </figure>
+    <p class="festival-note">
+      For current dates, programmes, and visitor arrangements, consult official
+      organizers and local sources before making plans.
+    </p>
   </Section>
 
   <section class="closing-note closing-note--dark">

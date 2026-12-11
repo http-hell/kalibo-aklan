@@ -22,6 +22,17 @@ This guide intentionally does not publish unverified schedules, site access
 details, or travel information. The contact panel is informational only;
 no message delivery service or contact address is configured.
 
+## Media
+
+The supplied photographs are stored as optimized WebP files in
+`public/images/`. Below-the-fold images are lazy-loaded; the homepage poster
+loads eagerly so the hero remains visible if video is unavailable.
+
+The homepage video streams from the supplied Pinterest pin using HLS where
+supported, with its MP4 rendition as a fallback. It is muted and only starts
+when reduced motion is not requested. Video playback requires an internet
+connection; the local Ati-Atihan poster remains as the static fallback.
+
 ## Development
 
 Requires Node.js `>=22.23.4`.

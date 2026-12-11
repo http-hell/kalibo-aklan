@@ -5,6 +5,8 @@ interface Festival {
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   category?: string;
 }
 
@@ -21,6 +23,8 @@ const { festival } = Astro.props;
       <img
         src={festival.image}
         alt={festival.imageAlt ?? festival.name}
+        width={festival.imageWidth}
+        height={festival.imageHeight}
         loading="lazy"
         decoding="async"
       />

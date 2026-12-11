@@ -4,24 +4,36 @@ import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 
-const heritageThemes = [
+const landmarks = [
   {
-    name: "Kalibo & Aklan",
-    category: "Place & context",
+    name: "Museo It Akean",
+    category: "Local heritage",
     description:
-      "Begin with local context before choosing individual stops. Confirm directions, access, and opening details with current local sources.",
+      "Explore Aklan's local history and heritage. Confirm current access and opening details directly before visiting.",
+    image: "/images/museo-it-akean.webp",
+    imageAlt: "The Museo It Akean building and its museum sign.",
+    imageWidth: 1260,
+    imageHeight: 840,
   },
   {
-    name: "Piña loom weaving",
-    category: "Living craft",
+    name: "Bakhawan Eco-Park",
+    category: "Mangrove landscape",
     description:
-      "Follow the story of piña weaving through the people and practices behind the craft. Seek out accounts shared by local makers.",
+      "Follow the boardwalk through a mangrove landscape. Check local guidance for current access and visitor conditions.",
+    image: "/images/bakhawan-boardwalk.webp",
+    imageAlt: "A wooden boardwalk running through a green mangrove landscape.",
+    imageWidth: 1300,
+    imageHeight: 722,
   },
   {
-    name: "Ati-Atihan roots",
-    category: "Cultural heritage",
+    name: "St. John the Baptist Cathedral",
+    category: "Kalibo landmark",
     description:
-      "Explore the festival as part of a wider cultural story, with community perspectives at its centre.",
+      "A landmark church in Kalibo. Please check locally for visitor access and service times before planning a visit.",
+    image: "/images/st-john-the-baptist-cathedral.webp",
+    imageAlt: "The white facade and bell tower of St. John the Baptist Cathedral.",
+    imageWidth: 1147,
+    imageHeight: 860,
   },
 ];
 ---
@@ -37,12 +49,45 @@ const heritageThemes = [
   />
 
   <Section
-    eyebrow="Look closer"
-    title="Begin with what gives a place meaning."
-    description="Use these themes as a starting point for your own research. Specific site listings, access details, and opening hours are intentionally left to verified local sources."
+    eyebrow="Places to discover"
+    title="Landmarks, landscape, local stories."
+    description="A starting point for exploring Kalibo and Aklan. Verify current opening hours, access, and visitor guidance directly with local sources."
   >
     <div class="card-grid">
-      {heritageThemes.map((landmark) => <LandmarkCard landmark={landmark} />)}
+      {landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+  </Section>
+
+  <Section
+    id="pina-heritage"
+    eyebrow="Craft & living heritage"
+    title="Piña, patiently woven."
+    description="Look beyond the finished cloth to the skill and care of the people working with fiber and thread."
+    className="craft-section"
+  >
+    <div class="craft-gallery">
+      <figure class="craft-figure">
+        <img
+          src="/images/pina-weaving-loom.webp"
+          alt="A weaver working fine threads on a loom."
+          width="1000"
+          height="666"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Piña weaving · the loom and its threads</figcaption>
+      </figure>
+      <figure class="craft-figure">
+        <img
+          src="/images/pina-fiber-craft.webp"
+          alt="A craftsperson working with fiber on a hand-operated frame."
+          width="1024"
+          height="683"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Fiber work · knowledge carried by hand</figcaption>
+      </figure>
     </div>
   </Section>
 

@@ -8,65 +8,126 @@ import Section from "../components/Section.astro";
   description="Explore the cultural roots of Kalibo and Aklan through Ati-Atihan heritage and piña loom weaving."
 >
   <section class="home-hero">
-    <div class="container hero-layout">
-      <div class="hero-copy" data-reveal>
-        <span class="eyebrow">An Aklanon cultural guide</span>
-        <h1 class="display-heading">
-          Rhythm, ritual <em>&amp;</em><br />the piña thread.
-        </h1>
-        <p>
-          Discover the cultural roots of Kalibo and Aklan through Ati-Atihan
-          heritage, piña loom weaving, and the stories that connect them.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/landmarks">Explore the guide</a>
-          <a class="text-link" href="/festivals">Meet Ati-Atihan <span aria-hidden="true">↗</span></a>
-        </div>
-        <span class="hero-caption">KALIBO · AKLAN · PHILIPPINES</span>
-      </div>
+    <div class="hero-media" aria-hidden="true">
+      <img
+        class="hero-poster"
+        src="/images/ati-atihan-procession-1.webp"
+        alt=""
+        width="1290"
+        height="860"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <video
+        class="hero-video"
+        data-hero-video
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/images/ati-atihan-procession-1.webp"
+      >
+        <source
+          src="https://v1.pinimg.com/videos/iht/hls/7e/dc/24/7edc241a961ee11f8f392de76d6f55af.m3u8"
+          type="application/vnd.apple.mpegurl"
+        />
+        <source
+          src="https://v1.pinimg.com/videos/mc/720p/7e/dc/24/7edc241a961ee11f8f392de76d6f55af.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="loom-panel">
-          <span class="loom-caption">A living heritage</span>
-          <div class="loom-weave">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <span class="loom-seal">KA</span>
+    <div class="container hero-layout">
+      <div class="hero-copy" data-hero-intro>
+        <span class="eyebrow" data-hero-line>Kalibo · Aklan · Philippines</span>
+        <h1 class="display-heading">
+          <span data-hero-line>Ati-Atihan in rhythm.</span><br />
+          <em data-hero-line>Piña, woven in time.</em>
+        </h1>
+        <p data-hero-line>
+          From the colour of Ati-Atihan to the quiet skill of piña weaving,
+          explore the people, places, and traditions that shape Aklan.
+        </p>
+        <div class="hero-actions" data-hero-line>
+          <a class="btn btn-primary" href="/festivals">Discover Ati-Atihan</a>
+          <a class="btn btn-hero-outline" href="/landmarks">Explore Aklan</a>
         </div>
       </div>
     </div>
-    <div class="hero-rule" aria-hidden="true"><span></span></div>
+    <div class="container hero-footer">
+      <span class="hero-caption">A living cultural guide</span>
+      <a
+        class="hero-credit"
+        href="https://pin.it/7gggoBvY0"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Video: Tourismo Filipino <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 
   <Section
     eyebrow="A place, a practice, a people"
     title="Culture is woven from many stories."
-    description="Begin with the traditions and craft at the heart of this guide, then explore with curiosity and care."
+    description="Begin with the festival, follow the threads of piña weaving, then explore the landscapes and landmarks of Aklan."
   >
     <div class="story-grid">
-      <a class="story-card story-card--red" href="/festivals">
-        <span class="story-index">01 / FESTIVAL</span>
-        <span class="story-symbol" aria-hidden="true">✳</span>
-        <h3>Ati-Atihan roots</h3>
-        <p>Explore a cultural tradition through context, not just a calendar.</p>
-        <span class="story-link">Discover the festival <span aria-hidden="true">↗</span></span>
+      <a class="story-card story-card--photo" href="/festivals">
+        <div class="story-image">
+          <img
+            src="/images/ati-atihan-procession-2.webp"
+            alt="Ati-Atihan performers in elaborate costumes during a Kalibo street procession."
+            width="1146"
+            height="860"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="story-index">01 / FESTIVAL</span>
+        </div>
+        <div class="story-card-copy">
+          <h3>Ati-Atihan roots</h3>
+          <p>Meet the festival through its cultural context and community voices.</p>
+          <span class="story-link">Discover the festival <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
-      <a class="story-card story-card--gold" href="/landmarks">
-        <span class="story-index">02 / CRAFT</span>
-        <span class="story-symbol story-symbol--thread" aria-hidden="true">⌁</span>
-        <h3>Piña loom weaving</h3>
-        <p>Follow the threads of a craft that gives this guide its texture.</p>
-        <span class="story-link">Explore the heritage <span aria-hidden="true">↗</span></span>
+      <a class="story-card story-card--photo" href="/landmarks#pina-heritage">
+        <div class="story-image">
+          <img
+            src="/images/pina-weaving-loom.webp"
+            alt="A weaver working fine threads on a loom."
+            width="1000"
+            height="666"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="story-index">02 / CRAFT</span>
+        </div>
+        <div class="story-card-copy">
+          <h3>Piña loom weaving</h3>
+          <p>Follow the threads of a craft that gives this guide its texture.</p>
+          <span class="story-link">Explore the heritage <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
-      <a class="story-card story-card--ink" href="/visit">
-        <span class="story-index">03 / TRAVEL</span>
-        <span class="story-symbol" aria-hidden="true">↗</span>
-        <h3>Visit thoughtfully</h3>
-        <p>Use local and official sources to make a plan that respects the place.</p>
-        <span class="story-link">Plan with care <span aria-hidden="true">↗</span></span>
+      <a class="story-card story-card--photo" href="/landmarks">
+        <div class="story-image">
+          <img
+            src="/images/bakhawan-boardwalk.webp"
+            alt="A wooden boardwalk running into a green mangrove landscape."
+            width="1300"
+            height="722"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="story-index">03 / LANDSCAPE</span>
+        </div>
+        <div class="story-card-copy">
+          <h3>Places with a story</h3>
+          <p>Explore Aklan’s landmarks and landscapes with local context.</p>
+          <span class="story-link">Explore the landmarks <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
     </div>
   </Section>

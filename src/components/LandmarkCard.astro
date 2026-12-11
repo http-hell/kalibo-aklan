@@ -5,6 +5,8 @@ interface Landmark {
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   location?: string;
 }
 
@@ -21,6 +23,8 @@ const { landmark } = Astro.props;
       <img
         src={landmark.image}
         alt={landmark.imageAlt ?? landmark.name}
+        width={landmark.imageWidth}
+        height={landmark.imageHeight}
         loading="lazy"
         decoding="async"
       />
