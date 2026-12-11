@@ -1,13 +1,23 @@
 import { gsap } from "gsap";
 
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const reduceMotion = motionPreference.matches;
-const revealElements = document.querySelectorAll("[data-reveal]");
-const heroIntro = document.querySelector("[data-hero-intro]");
-const heroVideo = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+const queries = {
+  desktop: "(min-width: 761px)",
+  mobile: "(max-width: 760px)",
+  reducedMotion: "(prefers-reduced-motion: reduce)",
+};
 
-if (heroVideo) {
+function initializeMotion() {
+  const motionPreference = window.matchMedia(queries.reducedMotion);
+  const heroVideo = document.querySelector("[data-hero-video]");
+  const mediaContext = gsap.matchMedia();
+
+  const handleVideoPlaying = () => heroVideo?.classList.add("is-playing");
+  const handleVideoError = () =>
+    console.warn("Hero video failed to load; the still image remains visible.");
+
   const setVideoPlayback = () => {
+    if (!heroVideo) return;
+
     if (motionPreference.matches) {
       heroVideo.autoplay = false;
       heroVideo.pause();
@@ -23,54 +33,106 @@ if (heroVideo) {
     });
   };
 
-  heroVideo.addEventListener("playing", () => {
-    heroVideo.classList.add("is-playing");
-  });
-  heroVideo.addEventListener("error", () => {
-    console.warn("Hero video failed to load; the still image remains visible.");
-  });
-  motionPreference.addEventListener("change", setVideoPlayback);
-  setVideoPlayback();
-}
+  if (heroVideo) {
+    heroVideo.addEventListener("playing", handleVideoPlaying);
+    heroVideo.addEventListener("error", handleVideoError);
+    motionPreference.addEventListener("change", setVideoPlayback);
+    setVideoPlayback();
+  }
 
-if (!reduceMotion && heroIntro) {
-  gsap.fromTo(
-    heroIntro.querySelectorAll("[data-hero-line]"),
-    { autoAlpha: 0, y: 22 },
-    {
-      autoAlpha: 1,
-      y: 0,
-      clearProps: "transform,opacity,visibility",
-      duration: 0.8,
-      delay: 0.15,
-      stagger: 0.12,
-      ease: "power3.out",
-    },
-  );
-}
+  mediaContext.add(queries, (context) => {
+    const { desktop, reducedMotion } = context.conditions;
+    const heroIntro = document.querySelector("[data-hero-intro]");
+    const pageHeader = document.querySelector(".page-hero-content");
+    const revealElements = [...document.querySelectorAll(".reveal, [data-reveal]")].filter(
+      (element) => element !== heroIntro && element !== pageHeader,
+    );
 
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+    if (reducedMotion) return;
 
-        const element = entry.target;
-        observer.unobserve(element);
-        gsap.to(element, {
+    if (heroIntro) {
+      gsap.fromTo(
+        heroIntro.querySelectorAll("[data-hero-line]"),
+        { autoAlpha: 0, y: desktop ? 22 : 14 },
+        {
           autoAlpha: 1,
           y: 0,
           clearProps: "transform,opacity,visibility",
-          duration: 0.7,
-          ease: "power2.out",
-        });
-      });
-    },
-    { threshold: 0.12 },
-  );
+          duration: desktop ? 0.8 : 0.58,
+          delay: 0.12,
+          stagger: desktop ? 0.12 : 0.08,
+          ease: "power3.out",
+        },
+      );
+    } else if (pageHeader) {
+      gsap.fromTo(
+        pageHeader,
+        { autoAlpha: 0, y: desktop ? 18 : 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          clearProps: "transform,opacity,visibility",
+          duration: desktop ? 0.68 : 0.5,
+          ease: "power3.out",
+        },
+      );
+    }
 
-  revealElements.forEach((element) => {
-    gsap.set(element, { autoAlpha: 0, y: 22 });
-    observer.observe(element);
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          observer.unobserve(entry.target);
+          gsap.to(entry.target, {
+            autoAlpha: 1,
+            y: 0,
+            clearProps: "transform,opacity,visibility",
+            duration: desktop ? 0.68 : 0.5,
+            ease: "power2.out",
+          });
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    revealElements.forEach((element) => {
+      gsap.set(element, { autoAlpha: 0, y: desktop ? 22 : 14 });
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  });
+
+  return () => {
+    mediaContext.revert();
+    motionPreference.removeEventListener("change", setVideoPlayback);
+    heroVideo?.removeEventListener("playing", handleVideoPlaying);
+    heroVideo?.removeEventListener("error", handleVideoError);
+    heroVideo?.pause();
+    heroVideo?.classList.remove("is-playing");
+  };
+}
+
+let cleanupMotion = initializeMotion();
+
+function handlePageHide() {
+  cleanupMotion();
+}
+
+function handlePageShow(event) {
+  if (event.persisted) cleanupMotion = initializeMotion();
+}
+
+window.addEventListener("pagehide", handlePageHide);
+window.addEventListener("pageshow", handlePageShow);
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    cleanupMotion();
+    window.removeEventListener("pagehide", handlePageHide);
+    window.removeEventListener("pageshow", handlePageShow);
   });
 }
