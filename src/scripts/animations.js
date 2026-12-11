@@ -54,31 +54,39 @@ function initializeMotion() {
     if (reducedMotion) return;
 
     if (heroIntro) {
-      gsap.fromTo(
-        heroIntro.querySelectorAll("[data-hero-line]"),
-        { autoAlpha: 0, y: desktop ? 22 : 14 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          clearProps: "transform,opacity,visibility",
-          duration: desktop ? 0.8 : 0.58,
+      gsap
+        .timeline({
           delay: 0.12,
-          stagger: desktop ? 0.12 : 0.08,
-          ease: "power3.out",
-        },
-      );
+          defaults: { ease: "power3.out" },
+        })
+        .fromTo(
+          heroIntro.querySelectorAll("[data-hero-line]"),
+          { autoAlpha: 0, y: desktop ? 22 : 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            clearProps: "transform,opacity,visibility",
+            duration: desktop ? 0.8 : 0.58,
+            stagger: desktop ? 0.12 : 0.08,
+          },
+        );
     } else if (pageHeader) {
-      gsap.fromTo(
-        pageHeader,
-        { autoAlpha: 0, y: desktop ? 18 : 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          clearProps: "transform,opacity,visibility",
-          duration: desktop ? 0.68 : 0.5,
-          ease: "power3.out",
-        },
-      );
+      gsap
+        .timeline({
+          delay: 0.05,
+          defaults: { ease: "power3.out" },
+        })
+        .fromTo(
+          pageHeader.querySelectorAll(".eyebrow, h1, p"),
+          { autoAlpha: 0, y: desktop ? 18 : 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            clearProps: "transform,opacity,visibility",
+            duration: desktop ? 0.58 : 0.44,
+            stagger: desktop ? 0.09 : 0.06,
+          },
+        );
     }
 
     const progressBar = document.querySelector(".scroll-progress-bar");
