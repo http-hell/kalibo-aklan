@@ -5,9 +5,10 @@ heritage and piña loom weaving.
 
 ## Stack
 
-- Astro static site generation
+- Astro static site generation with a Vercel adapter for the contact endpoint
 - Tailwind CSS v4 through the Vite plugin, with custom CSS design tokens
-- GSAP for reduced-motion-aware reveal animations
+- GSAP and ScrollTrigger for responsive, reduced-motion-aware animations
+- Resend for server-side contact email delivery
 
 ## Routes
 
@@ -18,9 +19,24 @@ heritage and piña loom weaving.
 | `/festivals` | Ati-Atihan cultural context |
 | `/visit` | Visitor notes and current-information checklist |
 
+## Main features
+
+- Responsive editorial pages with a persistent light/dark theme preference.
+- Structured landmark, festival, heritage, and visitor-guide content.
+- Locally stored cultural photography, a shared festival emblem, and a homepage
+  video with a static poster fallback.
+- GSAP hero introductions, scroll reveals, and a reading progress indicator;
+  animation and video playback respect reduced-motion preferences.
+- An accessible contact form that sends messages through a server-side Resend
+  endpoint. The site does not store submissions.
+
+## Project links
+
+- Live website: <https://kalibo-aklan.vercel.app/>
+- GitHub repository: <https://github.com/http-hell/kalibo-aklan>
+
 This guide intentionally does not publish unverified schedules, site access
-details, or travel information. The contact panel is informational only;
-no message delivery service or contact address is configured.
+details, or travel information.
 
 ## Content data
 
@@ -48,9 +64,16 @@ supported, with its MP4 rendition as a fallback. It is muted and only starts
 when reduced motion is not requested. Video playback requires an internet
 connection; the local Ati-Atihan poster remains as the static fallback.
 
-## Development
+## Installation and development
 
 Requires Node.js `>=22.23.4`.
+
+Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in your local `.env` file and in the
+Vercel project environment settings. `RESEND_FROM_EMAIL` is optional and defaults
+to Resend's onboarding sender for testing; Resend restricts that sender to your
+account's verified recipient. For public production contact, verify a domain with
+Resend and set `RESEND_FROM_EMAIL` to an address on that domain. Keep `.env` out
+of version control; `.env.example` lists the variable names.
 
 ```sh
 npm install
@@ -59,4 +82,5 @@ npm run build
 npm run preview
 ```
 
-Static routes are generated in `dist/` by `npm run build`.
+The guide pages are generated statically, while the contact API is deployed as
+a Vercel serverless route. Static build assets are generated in `dist/`.

@@ -1,24 +1,24 @@
 ---
 interface Props {
-  contactEmail: string;
   id?: string;
   className?: string;
 }
 
-const { contactEmail, id = "guide-contact", className = "" } = Astro.props;
+const { id = "guide-contact", className = "" } = Astro.props;
 ---
 
 <form
   class:list={["contact-form", className]}
+  method="post"
+  action="/api/contact"
   data-contact-form
-  data-recipient={contactEmail}
   aria-labelledby={`${id}-title`}
 >
   <div class="contact-form-heading">
     <span class="eyebrow">Get in touch</span>
     <h3 id={`${id}-title`} class="contact-form-title">Send a note</h3>
     <p class="contact-form-description">
-      Share a question, correction, or local perspective about this guide.
+      Share a question, correction, or local perspective with the guide team.
     </p>
   </div>
 
@@ -55,56 +55,92 @@ const { contactEmail, id = "guide-contact", className = "" } = Astro.props;
         required
       ></textarea>
     </div>
+    <div class="contact-field contact-field--trap" aria-hidden="true">
+      <label for={`${id}-website`}>Leave this field empty</label>
+      <input
+        id={`${id}-website`}
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
   </div>
 
   <div class="contact-form-actions">
-    <button class="btn btn-primary" type="submit">Continue in email app</button>
+    <button class="btn btn-primary" type="submit">Send message</button>
     <p class="contact-form-note">
-      Your email app will open with a draft. The site does not send or store your message.
+      Your message is sent to the guide team. This site does not store form submissions.
     </p>
   </div>
-  <p class="contact-form-status" data-form-status role="status" aria-live="polite"></p>
-
-  <noscript>
-    <p class="contact-form-noscript">
-      To send a message, email
-      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
-    </p>
-  </noscript>
+  <p
+    class="contact-form-status"
+    data-form-status
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></p>
 </form>
 
 <script>
   const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
 
   for (const form of forms) {
-    const recipient = form.dataset.recipient;
     const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-    if (!recipient || !status) {
-      console.error("Contact form is missing its recipient or status message.");
+    if (!status || !submitButton) {
+      console.error("Contact form is missing its submit button or status message.");
       continue;
     }
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const formData = new FormData(form);
-      const name = String(formData.get("name") ?? "").trim();
-      const email = String(formData.get("email") ?? "").trim();
-      const message = String(formData.get("message") ?? "").trim();
+      if (!form.reportValidity()) return;
 
-      if (!name || !email || !message) {
-        status.textContent = "Please complete each field before continuing.";
-        return;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      status.dataset.state = "sending";
+      status.textContent = "Sending your message...";
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        if (!response.ok || result?.ok !== true) {
+          status.dataset.state = "error";
+          status.textContent =
+            typeof result?.message === "string"
+              ? result.message
+              : "Your message could not be sent. Please try again later.";
+          return;
+        }
+
+        status.dataset.state = "success";
+        status.textContent =
+          typeof result.message === "string"
+            ? result.message
+            : "Your message was sent successfully. Thank you for getting in touch.";
+        form.reset();
+      } catch (error) {
+        console.error("Contact form submission failed.", error);
+        status.dataset.state = "error";
+        status.textContent =
+          "Your message could not be sent right now. Please try again later.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send message";
       }
-
-      const subject = `Kalibo & Aklan guide message from ${name}`;
-      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      status.textContent =
-        "Your email app should open with the draft. Review it and press Send when you're ready.";
-      window.location.href = mailto;
     });
   }
 </script>
