@@ -4,6 +4,10 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imagePosition?: string;
   className?: string;
 }
 
@@ -12,6 +16,10 @@ const {
   title,
   description,
   image,
+  imageAlt = "",
+  imageWidth,
+  imageHeight,
+  imagePosition = "center",
   className = "",
 } = Astro.props;
 ---
@@ -19,8 +27,20 @@ const {
 <section
   class:list={["page-hero", className]}
   aria-labelledby="page-hero-title"
-  style={image ? `--hero-image: url("${image}")` : undefined}
+  style={image ? `--hero-image-position: ${imagePosition}` : undefined}
 >
+  {image && (
+    <img
+      class="page-hero-image"
+      src={image}
+      alt={imageAlt}
+      width={imageWidth}
+      height={imageHeight}
+      fetchpriority="high"
+      decoding="async"
+    />
+  )}
+  <div class="page-hero-overlay" aria-hidden="true"></div>
   <div class="container page-hero-content" data-reveal>
     <span class="eyebrow">{eyebrow}</span>
     <h1 id="page-hero-title" class="display-heading">{title}</h1>

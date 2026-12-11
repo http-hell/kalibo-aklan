@@ -14,6 +14,11 @@ import { festivals } from "../data/festivals.js";
     eyebrow="Rhythm, roots &amp; tradition"
     title="A festival is more than a date."
     description="Explore Ati-Atihan through its cultural context, with respect for the community and traditions at its heart."
+    image="/images/ati-atihan-procession-1.webp"
+    imageAlt="Ati-Atihan performers in ornate pink and blue costumes during a street procession."
+    imageWidth={1290}
+    imageHeight={860}
+    imagePosition="center 38%"
   />
 
   <Section
@@ -27,26 +32,41 @@ import { festivals } from "../data/festivals.js";
   </Section>
 
   <Section
-    eyebrow="A glimpse of Ati-Atihan"
+    eyebrow="Festival in the streets"
     title="Colour, carried through the streets."
-    description="A moment from the festival, shared as a visual introduction—not a substitute for the voices and context of the community."
+    description="A glimpse of the procession offers only a starting point; the story belongs to the people and communities who carry the tradition."
     className="festival-gallery-section"
   >
-    <figure class="festival-photo">
-      <img
-        src="/images/ati-atihan-procession-2.webp"
-        alt="Ati-Atihan performers in elaborate costumes during a Kalibo street procession."
-        width="1146"
-        height="860"
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>Ati-Atihan Festival · Kalibo</figcaption>
-    </figure>
-    <p class="festival-note">
-      For current dates, programmes, and visitor arrangements, consult official
-      organizers and local sources before making plans.
-    </p>
+    <div class="festival-feature" data-reveal>
+      <figure class="festival-photo">
+        <img
+          src="/images/ati-atihan-procession-2.webp"
+          alt="Ati-Atihan performers in elaborate costumes during a Kalibo street procession."
+          width="1146"
+          height="860"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <span class="festival-caption-title">Ati-Atihan Festival</span>
+          <span class="festival-caption-place">Kalibo · Aklan</span>
+        </figcaption>
+      </figure>
+      <aside class="festival-context" aria-label="Festival context and visitor note">
+        <span class="eyebrow">A living celebration</span>
+        <p class="festival-context-lede">
+          Let the image introduce the celebration; listen to the people and
+          communities who give it meaning.
+        </p>
+        <div class="festival-planning-note">
+          <span>Planning a visit?</span>
+          <p>
+            For current dates, programmes, and visitor arrangements, consult
+            official organizers and local sources before making plans.
+          </p>
+        </div>
+      </aside>
+    </div>
   </Section>
 
   <section class="closing-note closing-note--dark">

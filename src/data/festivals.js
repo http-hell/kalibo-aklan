@@ -18,10 +18,10 @@ export const festivals = [
     location: "Kalibo, Aklan",
     description:
       "A festival spotlighting the piña and fiber traditions associated with Aklan. Check official local announcements for current event details and schedules.",
-    image: "/images/pina-weaving-loom.webp",
-    imageAlt: "A weaver working fine threads on a loom.",
-    imageWidth: 1000,
-    imageHeight: 666,
+    image: "/images/aklan-pina-fiber-festival.webp",
+    imageAlt: "Promotional poster for the 2024 Aklan Piña and Fiber Festival.",
+    imageWidth: 447,
+    imageHeight: 447,
   },
   {
     name: "Bariw Festival",
@@ -29,6 +29,10 @@ export const festivals = [
     location: "Nabas, Aklan",
     description:
       "A local celebration of Nabasnon weaving, including bags, mats, and hats made from bariw leaves. Event details can change; confirm them with the municipality.",
+    image: "/images/bariw-festival.webp",
+    imageAlt: "Bariw Festival performers in traditional attire during a parade.",
+    imageWidth: 547,
+    imageHeight: 365,
     sourceUrl: "https://aklan.gov.ph/tourism/nabas/",
   },
   {
@@ -37,6 +41,10 @@ export const festivals = [
     location: "Buruanga, Aklan",
     description:
       "A Buruanga festival showcasing fishing, a livelihood closely tied to the municipality's coastal setting. Check with local organizers for current programs.",
+    image: "/images/panagat-festival.webp",
+    imageAlt: "Panagat Festival performers in bright fish costumes during a parade.",
+    imageWidth: 547,
+    imageHeight: 365,
     sourceUrl: "https://aklan.gov.ph/tourism/buruanga/",
   },
 ];

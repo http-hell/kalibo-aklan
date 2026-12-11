@@ -32,8 +32,10 @@ const { festival } = Astro.props;
       />
     ) : (
       <div class="card-art card-art--festival" aria-hidden="true">
-        <span class="card-art-label">Aklanon tradition</span>
-        <span class="card-art-mark">A</span>
+        <span class="card-art-label">{festival.location ?? festival.category}</span>
+        <span class="card-art-mark">
+          {festival.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("")}
+        </span>
       </div>
     )}
     {festival.category && <span class="card-category">{festival.category}</span>}

@@ -1,24 +1,110 @@
 ---
 interface Props {
-  headingId?: string;
-  eyebrow?: string;
-  title?: string;
-  description?: string;
+  contactEmail: string;
+  id?: string;
   className?: string;
 }
 
-const {
-  headingId,
-  eyebrow = "Get in touch",
-  title = "Messages are not enabled yet",
-  description =
-    "This guide does not have a contact address or message service configured. No personal information is collected or sent from this page.",
-  className = "",
-} = Astro.props;
+const { contactEmail, id = "guide-contact", className = "" } = Astro.props;
 ---
 
-<aside class:list={["contact-note", className]} aria-labelledby={headingId}>
-  <span class="eyebrow">{eyebrow}</span>
-  <h2 id={headingId}>{title}</h2>
-  <p>{description}</p>
-</aside>
+<form
+  class:list={["contact-form", className]}
+  data-contact-form
+  data-recipient={contactEmail}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="contact-form-heading">
+    <span class="eyebrow">Get in touch</span>
+    <h3 id={`${id}-title`} class="contact-form-title">Send a note</h3>
+    <p class="contact-form-description">
+      Share a question, correction, or local perspective about this guide.
+    </p>
+  </div>
+
+  <div class="contact-form-fields">
+    <div class="contact-field">
+      <label for={`${id}-name`}>Your name</label>
+      <input
+        id={`${id}-name`}
+        name="name"
+        type="text"
+        autocomplete="name"
+        maxlength="100"
+        required
+      />
+    </div>
+    <div class="contact-field">
+      <label for={`${id}-email`}>Email address</label>
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+    </div>
+    <div class="contact-field contact-field--full">
+      <label for={`${id}-message`}>Message</label>
+      <textarea
+        id={`${id}-message`}
+        name="message"
+        rows="5"
+        maxlength="3000"
+        required
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="contact-form-actions">
+    <button class="btn btn-primary" type="submit">Continue in email app</button>
+    <p class="contact-form-note">
+      Your email app will open with a draft. The site does not send or store your message.
+    </p>
+  </div>
+  <p class="contact-form-status" data-form-status role="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="contact-form-noscript">
+      To send a message, email
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+    </p>
+  </noscript>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
+
+  for (const form of forms) {
+    const recipient = form.dataset.recipient;
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+
+    if (!recipient || !status) {
+      console.error("Contact form is missing its recipient or status message.");
+      continue;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const name = String(formData.get("name") ?? "").trim();
+      const email = String(formData.get("email") ?? "").trim();
+      const message = String(formData.get("message") ?? "").trim();
+
+      if (!name || !email || !message) {
+        status.textContent = "Please complete each field before continuing.";
+        return;
+      }
+
+      const subject = `Kalibo & Aklan guide message from ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      status.textContent =
+        "Your email app should open with the draft. Review it and press Send when you're ready.";
+      window.location.href = mailto;
+    });
+  }
+</script>

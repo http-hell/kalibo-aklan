@@ -31,8 +31,10 @@ const { landmark } = Astro.props;
       />
     ) : (
       <div class="card-art card-art--landmark" aria-hidden="true">
-        <span class="card-art-label">Kalibo <i>&amp;</i> Aklan</span>
-        <span class="card-art-mark">KA</span>
+        <span class="card-art-label">{landmark.location ?? landmark.category}</span>
+        <span class="card-art-mark">
+          {landmark.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("")}
+        </span>
       </div>
     )}
     <span class="card-category">{landmark.category}</span>

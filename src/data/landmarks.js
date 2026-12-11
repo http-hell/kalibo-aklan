@@ -41,6 +41,10 @@ export const landmarks = [
     location: "Kalibo, Aklan",
     description:
       "A public park in the center of Kalibo and a familiar civic gathering place. Check local notices for current activities and access.",
+    image: "/images/pastrana-park.webp",
+    imageAlt: "Elevated view across Pastrana Park and its landscaped plaza in Kalibo.",
+    imageWidth: 739,
+    imageHeight: 415,
     sourceUrl: "https://aklan.gov.ph/tourism/kalibo/",
   },
   {
@@ -49,6 +53,10 @@ export const landmarks = [
     location: "Tigayon, Kalibo, Aklan",
     description:
       "A hill-and-cave destination featured in Kalibo's local tourism guide. Confirm access and safety conditions with local sources before visiting.",
+    image: "/images/tigayon-hill-caves.webp",
+    imageAlt: "Entrance to a cave beneath trees at Tigayon Hill.",
+    imageWidth: 679,
+    imageHeight: 451,
     sourceUrl: "https://aklan.gov.ph/tourism/kalibo/",
   },
   {
@@ -57,6 +65,10 @@ export const landmarks = [
     location: "Jawili, Tangalan, Aklan",
     description:
       "A waterfall attraction in the municipality of Tangalan. Check municipal guidance for current access and water-safety conditions.",
+    image: "/images/jawili-falls.webp",
+    imageAlt: "Water cascading over the broad rock face into a natural pool at Jawili Falls.",
+    imageWidth: 743,
+    imageHeight: 413,
     sourceUrl: "https://aklan.gov.ph/tourism/tangalan/",
   },
 ];

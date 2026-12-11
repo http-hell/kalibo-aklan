@@ -40,6 +40,8 @@ local or official announcements.
 The supplied photographs are stored as optimized WebP files in
 `public/images/`. Below-the-fold images are lazy-loaded; the homepage poster
 loads eagerly so the hero remains visible if video is unavailable.
+The uploaded Kalibo & Aklan festival emblem is optimized as WebP and appears in
+the shared header and footer.
 
 The homepage video streams from the supplied Pinterest pin using HLS where
 supported, with its MP4 rendition as a fallback. It is muted and only starts
