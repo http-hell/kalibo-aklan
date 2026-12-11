@@ -81,6 +81,21 @@ function initializeMotion() {
       );
     }
 
+    const progressBar = document.querySelector(".scroll-progress-bar");
+    if (progressBar) {
+      gsap.set(progressBar, { scaleX: 0, transformOrigin: "left center" });
+      gsap.to(progressBar, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "max",
+          scrub: 0.35,
+        },
+      });
+    }
+
     revealElements.forEach((element) => {
       gsap.fromTo(
         element,
