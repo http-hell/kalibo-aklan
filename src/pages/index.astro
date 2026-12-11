@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
+import { heritageStories } from "../data/culture.js";
 ---
 
 <BaseLayout
@@ -75,60 +76,26 @@ import Section from "../components/Section.astro";
     description="Begin with the festival, follow the threads of piña weaving, then explore the landscapes and landmarks of Aklan."
   >
     <div class="story-grid">
-      <a class="story-card story-card--photo" href="/festivals">
-        <div class="story-image">
-          <img
-            src="/images/ati-atihan-procession-2.webp"
-            alt="Ati-Atihan performers in elaborate costumes during a Kalibo street procession."
-            width="1146"
-            height="860"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="story-index">01 / FESTIVAL</span>
-        </div>
-        <div class="story-card-copy">
-          <h3>Ati-Atihan roots</h3>
-          <p>Meet the festival through its cultural context and community voices.</p>
-          <span class="story-link">Discover the festival <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <a class="story-card story-card--photo" href="/landmarks#pina-heritage">
-        <div class="story-image">
-          <img
-            src="/images/pina-weaving-loom.webp"
-            alt="A weaver working fine threads on a loom."
-            width="1000"
-            height="666"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="story-index">02 / CRAFT</span>
-        </div>
-        <div class="story-card-copy">
-          <h3>Piña loom weaving</h3>
-          <p>Follow the threads of a craft that gives this guide its texture.</p>
-          <span class="story-link">Explore the heritage <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <a class="story-card story-card--photo" href="/landmarks">
-        <div class="story-image">
-          <img
-            src="/images/bakhawan-boardwalk.webp"
-            alt="A wooden boardwalk running into a green mangrove landscape."
-            width="1300"
-            height="722"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="story-index">03 / LANDSCAPE</span>
-        </div>
-        <div class="story-card-copy">
-          <h3>Places with a story</h3>
-          <p>Explore Aklan’s landmarks and landscapes with local context.</p>
-          <span class="story-link">Explore the landmarks <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
+      {heritageStories.map((story) => (
+        <a class="story-card story-card--photo" href={story.href}>
+          <div class="story-image">
+            <img
+              src={story.image}
+              alt={story.imageAlt}
+              width={story.imageWidth}
+              height={story.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="story-index">{story.index}</span>
+          </div>
+          <div class="story-card-copy">
+            <h3>{story.title}</h3>
+            <p>{story.description}</p>
+            <span class="story-link">{story.linkLabel} <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      ))}
     </div>
   </Section>
 
